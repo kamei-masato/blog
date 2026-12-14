@@ -20,7 +20,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 書き込み無効化中（再開時はこのブロックを消す）
     if (url.pathname === "/api/submit" && request.method === "POST") {
+      return Response.json(
+        { ok: false, error: "disabled" },
+        { status: 403 },
+      );
+    }
+
+    if (false && url.pathname === "/api/submit" && request.method === "POST") {
       let message = "";
       try {
         const body = await request.json();
