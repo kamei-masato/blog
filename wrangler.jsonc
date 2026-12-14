@@ -1,0 +1,9 @@
+{
+  // サイト名（英小文字・数字・ハイフン）。*.workers.dev の名前にもなる
+  "name": "my-blog",
+  "compatibility_date": "2026-12-14",
+  // Astro のビルド結果 dist/ を静的サイトとして配信（無料）
+  "assets": {
+    "directory": "./dist"
+  }
+}
