@@ -1,9 +1,19 @@
 {
   // サイト名（英小文字・数字・ハイフン）。*.workers.dev の名前にもなる
-  "name": "my-blog",
+  "name": "blog",
   "compatibility_date": "2026-12-14",
+  // /api/* を処理するWorker。静的ページはASSETSに委譲
+  "main": "worker/index.js",
   // Astro のビルド結果 dist/ を静的サイトとして配信（無料）
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  // テスト送信の保存先
+  "kv_namespaces": [
+    {
+      "binding": "SUBMISSIONS",
+      "id": "ed68712dfcfe4c2bb756cbc0feb7568a"
+    }
+  ]
 }

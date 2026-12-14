@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="送信テスト">
+  <h1>送信テスト</h1>
+  <p>メッセージを送信すると、Museが検知してチャットにお知らせします。</p>
+  <form id="form">
+    <input
+      id="message"
+      type="text"
+      placeholder="テストメッセージ"
+      maxlength="500"
+      style="width:100%;padding:0.6rem;font-size:1rem;box-sizing:border-box;"
+    />
+    <button
+      type="submit"
+      style="margin-top:0.8rem;padding:0.6rem 1.6rem;font-size:1rem;cursor:pointer;"
+    >
+      送信
+    </button>
+  </form>
+  <p id="result"></p>
+  <script>
+    const form = document.getElementById("form");
+    const input = document.getElementById("message");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+      result.textContent = "送信中…";
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+        const data = await res.json();
+        result.textContent = data.ok
+          ? "送信しました。Museが1分以内に検知してお知らせします。"
+          : "送信に失敗しました。";
+        if (data.ok) input.value = "";
+      } catch {
+        result.textContent = "送信に失敗しました。";
+      }
+    });
+  </script>
+</Base>
