@@ -37,6 +37,15 @@ export default {
       return Response.json({ ok: true, at: entry.at });
     }
 
+    // ポーリング検知用: 本文は返さず最新送信時刻だけ返す
+    if (url.pathname === "/api/status" && request.method === "GET") {
+      const latest = await env.SUBMISSIONS.get("latest");
+      return Response.json({
+        ok: true,
+        at: latest ? JSON.parse(latest).at : null,
+      });
+    }
+
     if (url.pathname === "/api/latest" && request.method === "GET") {
       const token = url.searchParams.get("token") ?? "";
       if ((await sha256Hex(token)) !== TOKEN_HASH) {
